@@ -1,7 +1,11 @@
 # tinnitus-masker-sound-creator
 tinnitus masker sound creator(windows and android)
+contents:
+       1:Tinnitus Masker · Android Edition — User Guide
+       2: Tinnitus Masker v1.1 — Windows User Guide
 
-Tinnitus Masker · Android Edition — User Guide
+
+1:Tinnitus Masker · Android Edition — User Guide
 ==============================================
 Contact：Xiyuan Fang,Duke by Fangxy@foxmail.com
 
@@ -123,4 +127,128 @@ Technical points:
 
 May your ears feel better.
 
+
+
+2: Tinnitus Masker v1.1 — Windows User Guide
+=========================================
+Contact：Xiyuan Fang,Duke by Fangxy@foxmail.com
+
+A portable Windows tool for people with tinnitus. It can play three independent sound
+layers at the same time, each with its own volume: background noise, a narrow-band tone,
+and background music.
+
+Double-click "TinnitusMasker_EN.exe" to run. The first start takes about 3-5 seconds
+(the single file unpacks itself into a temporary folder). No administrator rights, no
+registry writes, no network access, nothing is uploaded.
+
+
+1. The three sound layers
+-----------------------------------------
+Background noise (top left)
+  · White — even energy across the spectrum, the most common masker; sounds like a
+    steady "sss".
+  · Pink  — richer low end, close to rain or wind; gentler for long sessions.
+  · Brown — a low-frequency rumble; suits low-pitched tinnitus or a quiet room.
+  · Blue  — brighter and crisper; suits high-pitched tinnitus, so keep the volume low.
+  The On/Off button at the top right of the card enables or mutes this layer.
+
+Narrow-band tone (left, below)
+  · Frequency: 50-12000 Hz. Type a number into the box and press Enter, or nudge it with
+    -10 / -1 / +1 / +10. Values outside the range are clamped to 50 or 12000 Hz. The
+    slider is logarithmic, so the low end is easier to fine-tune.
+  · Bandwidth: 0 Hz is a pure sine. A wider bandwidth sounds closer to a "hissing"
+    narrow-band noise; use it to match the width of your tinnitus. Keep 0 Hz when you
+    want to match a pure pitch.
+  · Volume: independent for this layer.
+
+Background music (right)
+  · "Add tracks" lets you pick several files at once (MP3 / WAV / FLAC / OGG / M4A).
+  · Double-click a track to play it; Play / Pause, Stop and Next behave as expected.
+    After Stop, Play restarts from the beginning; removing the track that is playing
+    stops it too.
+  · Repeat mode: No loop (stop after this track), Loop one, Loop all.
+  · Volume: independent; it does not affect the noise or the tone.
+  · The list and the volumes are remembered for the next run.
+
+Footer
+  · Master: overall output of all three layers.
+  · Sleep timer: 15 / 30 / 45 / 60 / 90 / 120 minutes, then everything stops.
+  · Stop all: one click mutes all three layers.
+
+
+2. Recommended settings
+-----------------------------------------
+1. Leave Master around 60%. Start with background noise only, from 15-25% volume, and
+   increase until it "just covers the tinnitus while other people's speech is still
+   clear". More is not better.
+2. If your tinnitus is a clear "eee" tone: switch on the narrow-band tone and move the
+   frequency slowly towards the pitch you hear, using ±1 to land on the closest point.
+   Keep the bandwidth at 0 Hz, and set the tone volume a little below the loudness of
+   your tinnitus.
+3. To relax, read or fall asleep, add background music at a barely audible level.
+4. Set the sleep timer before going to bed, so it does not play all night.
+
+
+3. Cautions
+-----------------------------------------
+· Use it in sessions of 30-60 minutes, then take a break; do not bombard your ears with
+  loud sound for long periods.
+· If the tinnitus suddenly gets worse, or you notice hearing loss, dizziness, or a
+  blocked/painful ear, see a doctor promptly instead of relying on this tool.
+· This tool is an aid for relieving discomfort. It is not a medical device and cannot
+  replace diagnosis or treatment.
+· Sound is played on your own computer only; nothing is recorded or uploaded.
+
+
+4. FAQ
+-----------------------------------------
+Q: I pressed On but nothing is heard.
+   Check the system volume and the output device (speaker icon in the taskbar), and that
+   headphones are properly plugged in. The top right of the window should read
+   "Audio ready · 48 kHz / stereo". If it shows a device error, another program is
+   probably holding the speakers in exclusive mode — close it and restart this tool.
+
+Q: Windows says "Windows protected your PC" (SmartScreen).
+   That is the usual warning for a program without a digital signature. Click
+   "More info" then "Run anyway". The program works fully offline and only reads and
+   writes its own settings file.
+
+Q: Music does not play, or a decoding error appears.
+   Usually an unsupported or damaged file — try MP3 or WAV. DRM-protected files are not
+   supported. "File no longer exists" means the track was moved or deleted; add it again.
+   Version 1.1 fixed the "UI says playing but there is no sound" problem (stop then
+   replay, remove then re-add, pause then resume all reopen the decoder properly).
+
+Q: The text is too small or too large.
+   This build already uses 1.5x the original font size. If it still does not suit you,
+   change Windows "Settings → System → Display → Scale"; the program follows the DPI.
+
+Q: Where are my settings stored?
+   %APPDATA%\TinnitusMasker\settings.json  (playlist, volumes, noise type, tone
+   frequency and bandwidth). On/Off states are not restored, so it never starts making
+   sound by itself. This file is shared with the Chinese build, so both versions keep
+   the same preferences.
+
+Q: Can I modify it or rebuild it?
+   Source: src\tinnitus_masker_en.py (this build) and src\tinnitus_masker.py (Chinese
+   build), pure Python + numpy + sounddevice + miniaudio.
+   Audio self-test:
+     python tinnitus_masker.py --selftest --mp3 yourfile.mp3 --log out.txt
+   Rebuild:
+     python -m PyInstaller --onefile --windowed --name TinnitusMasker_EN ^
+         --icon src\app.ico --add-data "src\app.ico;." --hidden-import _miniaudio ^
+         src\tinnitus_masker_en.py
+
+
+5. Files
+-----------------------------------------
+TinnitusMasker_EN.exe     main program (about 24 MB, single file, no installation)
+User-Guide-Windows-EN.txt this file
+src\tinnitus_masker_en.py English-build source
+src\tinnitus_masker.py    Chinese-build source
+src\app.ico               application icon
+
+May your ears feel better.
+
 — Contact：Xiyuan Fang,Duke by Fangxy@foxmail.com
+
